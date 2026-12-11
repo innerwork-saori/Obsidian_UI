@@ -3,7 +3,7 @@
 一組 Obsidian 外觀 CSS 片段：磨砂玻璃卡片、聊天泡泡、復古視窗風，以及幾個專案專用的配色。
 A set of Obsidian CSS snippets: frosted-glass cards, chat bubbles, retro window chrome, and a few per-vault color schemes.
 
-![preview](screenshots/preview.png)
+![preview](screenshots/icq-ui.png)
 
 ## 片段一覽
 
