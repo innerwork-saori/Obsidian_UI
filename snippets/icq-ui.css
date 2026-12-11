@@ -182,3 +182,15 @@ body:is(.theme-light,.theme-dark) ::-webkit-scrollbar-thumb,
 body:is(.theme-light,.theme-dark) ::-webkit-scrollbar-thumb:hover { background: #c0c0c0; border: 0; border-radius: 0; box-shadow: inset -1px -1px #404040, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; min-height: 24px; }
 body:is(.theme-light,.theme-dark) ::-webkit-scrollbar-corner { background: #c0c0c0; }
 body:is(.theme-light,.theme-dark) ::selection { background: #000080; color: #ffffff; }
+
+/* 修正：分頁轉角。拿掉圓弧，底色與標題列一致 */
+body:is(.theme-light,.theme-dark) {
+  --tab-curve: 0px;
+  --tab-radius-active: 0px;
+  --tab-background-active: #000080;
+  --tab-background-active-focused: #000080;
+}
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active::before,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active::after,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner::before,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner::after { display: none; }

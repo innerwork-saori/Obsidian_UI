@@ -153,3 +153,15 @@ body.theme-dark ::-webkit-scrollbar { width: 8px; height: 8px; background: trans
 body.theme-dark ::-webkit-scrollbar-track { background: transparent; }
 body.theme-dark ::-webkit-scrollbar-thumb,
 body.theme-dark ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; border: 0; border-radius: 999px; }
+
+/* 修正：分頁轉角。拿掉圓弧，底色與內文區一致 */
+body.theme-dark {
+  --tab-curve: 0px;
+  --tab-radius-active: 10px;
+  --tab-background-active: #181818;
+  --tab-background-active-focused: #181818;
+}
+body.theme-dark .workspace-tab-header.is-active::before,
+body.theme-dark .workspace-tab-header.is-active::after,
+body.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner::before,
+body.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner::after { display: none; }
