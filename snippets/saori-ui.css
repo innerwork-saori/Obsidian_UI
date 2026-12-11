@@ -18,7 +18,7 @@
   --text-accent: #bda4ff;
   --code-background: rgba(8, 6, 18, .6);
 
-  --file-line-width: 1000px;
+  --file-line-width: 1200px;
   --nav-item-size: 14px;
   --font-text-theme: "Segoe UI Variable Text", "Segoe UI", "Microsoft JhengHei UI", sans-serif;
   --font-monospace-theme: "Cascadia Code", Consolas, "Microsoft JhengHei UI", monospace;
@@ -126,7 +126,6 @@
   --h1-color: #e4e1ec;
   --h2-color: #bcaee6;
   --h3-color: #c3b2d6;
-  --file-line-width: 860px;
   --line-height-normal: 1.75;
 }
 .theme-dark .app-container {
