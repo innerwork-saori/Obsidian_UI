@@ -1,0 +1,153 @@
+/* sticky-kanban：Bases 看板的卡片改成便利貼。搭配 sticky-ui 使用，不要和 sticky-kanban-dark 同時開啟 */
+body {
+  --lane: #efe5c3;
+  --note-ink: #3b3426;
+  --note-ink-soft: #6b6048;
+  --note-shadow: 2px 3px 0 rgba(120,90,0,.12), 5px 8px 14px rgba(120,90,0,.18);
+}
+
+/* 欄：像軟木板上的一條直欄 */
+.bases-view[data-view-type='kanban'] .bases-kanban-column {
+  background: var(--lane);
+  border: 0;
+  border-radius: 6px;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-column-header {
+  font-family: "jf-openhuninn-2.0", "jf-openhuninn-1.1", "Segoe Print", "Microsoft JhengHei UI", sans-serif;
+  font-weight: 700;
+}
+
+/* 卡片：便利貼 */
+.bases-view[data-view-type='kanban'] .bases-kanban-card {
+  position: relative;
+  background: #ffe97a;
+  color: var(--note-ink);
+  border: 0;
+  border-radius: 2px 2px 2px 2px;
+  padding: 22px 18px 20px;
+  margin: 14px 8px;
+  box-shadow: var(--note-shadow);
+  rotate: -.5deg;
+  transition: rotate .15s ease, translate .15s ease, box-shadow .15s ease;
+  --text-normal: var(--note-ink);
+  --text-muted: var(--note-ink-soft);
+  --text-faint: #8c8264;
+  --text-accent: #b45309;
+  --link-color: #b45309;
+  --link-external-color: #b45309;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card:nth-child(4n+2) { background: #c9f0a8; rotate: .4deg; }
+.bases-view[data-view-type='kanban'] .bases-kanban-card:nth-child(4n+3) { background: #ffc4d0; rotate: -.3deg; }
+.bases-view[data-view-type='kanban'] .bases-kanban-card:nth-child(4n) { background: #aee0ff; rotate: .5deg; }
+.bases-view[data-view-type='kanban'] .bases-kanban-card:hover { rotate: 0deg; translate: 0 -3px; box-shadow: 3px 5px 0 rgba(120,90,0,.14), 8px 14px 22px rgba(0,0,0,.28); }
+
+/* 上方的膠帶、右下角的折角 */
+.bases-view[data-view-type='kanban'] .bases-kanban-card::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  translate: -50% 0;
+  width: 62px;
+  height: 18px;
+  background: rgba(255,255,255,.6);
+  box-shadow: 0 1px 2px rgba(0,0,0,.18);
+  rotate: -2deg;
+  pointer-events: none;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, rgba(120,80,0,.22) 50%, var(--lane) 50%);
+  pointer-events: none;
+}
+
+/* 卡片內容：標題用手寫體，屬性名稱縮小變淡 */
+.bases-view[data-view-type='kanban'] .bases-kanban-card [class*='title'] {
+  font-family: "jf-openhuninn-2.0", "jf-openhuninn-1.1", "Segoe Print", "Microsoft JhengHei UI", sans-serif;
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--note-ink);
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card .bases-kanban-card-property { margin-top: 6px; }
+.bases-view[data-view-type='kanban'] .bases-kanban-card .bases-kanban-card-property [class*='label'] { font-size: .78em; color: var(--note-ink-soft); }
+.bases-view[data-view-type='kanban'] .bases-kanban-card .bases-kanban-card-line { color: var(--note-ink); }
+.bases-view[data-view-type='kanban'] .bases-kanban-card a { color: #b45309; }
+
+/* 修正：欄永遠是淺米色（不跟著深色底），欄標題用深色字；卡片從上往下排，不要被撐開 */
+body.theme-dark, body.theme-light { --lane: #efe5c3; }
+.bases-view[data-view-type='kanban'] .bases-kanban-column,
+.bases-view[data-view-type='kanban'] [class*='bases-kanban-column'] { background: var(--lane) !important; }
+.bases-view[data-view-type='kanban'] .bases-kanban-column-header,
+.bases-view[data-view-type='kanban'] .bases-kanban-column-header * { color: var(--note-ink) !important; opacity: 1; }
+.bases-view[data-view-type='kanban'] .bases-kanban-column [class*='cards'],
+.bases-view[data-view-type='kanban'] .bases-kanban-column [class*='body'],
+.bases-view[data-view-type='kanban'] .bases-kanban-column [class*='content'] {
+  justify-content: flex-start !important;
+  align-content: flex-start !important;
+  gap: 4px;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card { flex: 0 0 auto; height: auto; min-height: 0; }
+
+
+/* 修正：卡片之間的大空白。看板用絕對定位把卡片擺在固定位置，這裡改成一般由上往下排列 */
+.bases-view[data-view-type='kanban'] .bases-kanban-column-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  gap: 10px !important;
+  padding-bottom: 12px;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-column-inner > * {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+/* 修正：卡片被壓扁。讓卡片及其外層都依內容撐開，不裁切內容 */
+.bases-view[data-view-type='kanban'] .bases-kanban-column-inner .bases-kanban-card,
+.bases-view[data-view-type='kanban'] .bases-kanban-column-inner > * > * {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  contain: none !important;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-column-inner .bases-kanban-card {
+  display: block !important;
+  min-height: 150px !important;
+}
+
+/* 修正：字跑出便利貼外面。關掉原生卡片的「固定尺寸」效能設定，讓紙張依內容長高 */
+.bases-view[data-view-type='kanban'] .bases-kanban-column-inner,
+.bases-view[data-view-type='kanban'] .bases-kanban-column-inner *{
+  content-visibility: visible !important;
+  contain: none !important;
+  contain-intrinsic-size: none !important;
+  contain-intrinsic-height: none !important;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-column-inner .bases-kanban-card {
+  display: flow-root !important;
+  height: auto !important;
+  min-height: 150px !important;
+  overflow: visible !important;
+  padding-bottom: 26px !important;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-column-inner .bases-kanban-card > * {
+  position: static !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}

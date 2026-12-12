@@ -208,3 +208,21 @@ body.theme-dark .markdown-rendered table thead th,
 body.theme-dark .table-wrapper table thead th { background: rgba(244,217,91,.22) !important; color: #f6efd6; font-weight: 700; }
 body.theme-dark .markdown-rendered table tbody tr:nth-child(even),
 body.theme-dark .table-wrapper table tbody tr:nth-child(even) { background: #332e22; }
+
+/* 修正：使用中的 tab 是黃底，文字／圖示改成深褐色才看得到 */
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-icon svg,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-close-button,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-close-button svg {
+  color: #3b3426 !important;
+  --icon-color: #3b3426;
+  --icon-color-hover: #3b3426;
+  --icon-color-active: #3b3426;
+  --tab-text-color-active: #3b3426;
+  --tab-text-color-focused-active: #3b3426;
+  --tab-text-color-focused-active-current: #3b3426;
+  opacity: 1;
+}
