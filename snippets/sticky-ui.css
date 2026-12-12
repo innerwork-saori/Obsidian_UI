@@ -253,3 +253,21 @@ body:is(.theme-light,.theme-dark) .nav-file-title::before {
 }
 body:is(.theme-light,.theme-dark) .nav-file-title:nth-of-type(3n+2)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 1.5H14.5V9.5L9.5 14.5H1.5Z' fill='%238fd45a' stroke='%237a5000' stroke-opacity='.6' stroke-linejoin='round'/%3E%3Cpath d='M14.5 9.5L9.5 14.5V9.5Z' fill='%235fa832' stroke='%237a5000' stroke-opacity='.6' stroke-linejoin='round'/%3E%3Cpath d='M4 5H12M4 8H10' stroke='%237a5000' stroke-opacity='.25' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 body:is(.theme-light,.theme-dark) .nav-file-title:nth-of-type(3n)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 1.5H14.5V9.5L9.5 14.5H1.5Z' fill='%23ff8fa8' stroke='%237a5000' stroke-opacity='.6' stroke-linejoin='round'/%3E%3Cpath d='M14.5 9.5L9.5 14.5V9.5Z' fill='%23e0607f' stroke='%237a5000' stroke-opacity='.6' stroke-linejoin='round'/%3E%3Cpath d='M4 5H12M4 8H10' stroke='%237a5000' stroke-opacity='.25' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* 修正：使用中的 tab 是黃底，文字／圖示固定深褐色 */
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-icon svg,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-close-button,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-close-button svg {
+  color: #3b3426 !important;
+  --icon-color: #3b3426;
+  --icon-color-hover: #3b3426;
+  --icon-color-active: #3b3426;
+  --tab-text-color-active: #3b3426;
+  --tab-text-color-focused-active: #3b3426;
+  --tab-text-color-focused-active-current: #3b3426;
+  opacity: 1;
+}
