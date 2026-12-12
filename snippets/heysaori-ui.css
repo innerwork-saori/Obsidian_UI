@@ -1,0 +1,131 @@
+/* heysaori-ui：黑金手札。配色與字型取自 heysaori.com（深色模式） */
+.theme-dark {
+  --gold: #d4a96a;
+  --gold-soft: rgba(212,169,106,.15);
+
+  --background-primary: #1c1a17;
+  --background-primary-alt: #25221c;
+  --background-secondary: #151310;
+  --background-modifier-border: rgba(250,247,242,.08);
+  --titlebar-background: #151310;
+  --titlebar-background-focused: #151310;
+  --tab-container-background: #151310;
+  --text-normal: #d9d3c7;
+  --text-muted: #968c7f;
+  --text-accent: var(--gold);
+  --text-accent-hover: #ecd2a6;
+  --interactive-accent: #8b6f47;
+  --list-marker-color: var(--gold);
+  --h1-color: #faf7f2;
+  --h2-color: #f5f0e8;
+  --h3-color: #c4956a;
+  --code-string: #93a889;
+  --code-tag: #b87c6e;
+  --file-line-width: 100%;
+  --file-margins: 20px 28px;
+  --line-height-normal: 1.75;
+  --nav-item-size: 14px;
+}
+body { --glass-flow: linear-gradient(90deg, rgba(212,169,106,.16), rgba(255,255,255,.05) 45%, rgba(196,149,106,.09)); }
+
+.theme-dark .app-container { border-top: 3px solid var(--gold); }
+
+/* 內文滿版、隱藏內嵌檔名 */
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer,
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer { max-width: 100% !important; width: 100% !important; }
+.inline-title { display: none !important; }
+
+/* 標題 */
+.theme-dark .markdown-rendered h1,
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-header-1 { border-left: 4px solid var(--gold); padding-left: 14px !important; }
+
+/* 側欄：第一層資料夾用圓環，展開時實心 */
+.theme-dark .nav-folder-title { color: #ede7da; font-weight: 600; }
+.theme-dark .nav-file-title { color: #968c7f; }
+.theme-dark .nav-file-title.is-active { background: var(--gold-soft); color: #fff; }
+.nav-file-title, .nav-folder-title { padding-top: 5px; padding-bottom: 5px; }
+.nav-files-container .nav-folder:not(.mod-root):not(.nav-folder:not(.mod-root) .nav-folder) > .nav-folder-title > .collapse-icon > svg { display: none; }
+.nav-files-container .nav-folder:not(.mod-root):not(.nav-folder:not(.mod-root) .nav-folder) > .nav-folder-title > .collapse-icon::after {
+  content: ""; width: 8px; height: 8px; border: 1.5px solid #d4a96a; border-radius: 50%;
+}
+.nav-files-container .nav-folder:not(.mod-root):not(.is-collapsed):not(.nav-folder:not(.mod-root) .nav-folder) > .nav-folder-title > .collapse-icon::after { background: #d4a96a; }
+
+/* 無邊框磨砂玻璃卡片：屬性、程式碼、引用、callout */
+.theme-dark .metadata-container,
+.theme-dark .markdown-rendered pre,
+.theme-dark .markdown-rendered blockquote,
+.theme-dark .callout {
+  background: var(--glass-flow);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 0;
+  border-radius: 18px;
+  padding: 14px 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.22);
+}
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  background: var(--glass-flow);
+  border: 0;
+  padding-left: 20px !important;
+  padding-right: 20px;
+}
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote { text-indent: 0 !important; border-radius: 16px 16px 0 0; padding-top: 10px; }
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote::before { display: none; }
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote + .cm-line.HyperMD-quote { border-radius: 0; padding-top: 0; }
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote)) { border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; padding-bottom: 10px; }
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin { border-radius: 18px 18px 0 0; }
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end { border-radius: 0 0 18px 18px; }
+
+/* 表格：小圓角、橫列換色、表頭粗體置中 */
+.theme-dark .markdown-rendered table,
+.theme-dark .table-wrapper table {
+  background: var(--glass-flow);
+  border-collapse: separate !important;
+  border-spacing: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.theme-dark .markdown-rendered table th, .theme-dark .markdown-rendered table td,
+.theme-dark .table-wrapper table th, .theme-dark .table-wrapper table td { border: 0; }
+.theme-dark .markdown-rendered table thead th,
+.theme-dark .table-wrapper table thead th { background: rgba(212,169,106,.20); }
+.theme-dark .markdown-rendered table thead th,
+.theme-dark .table-wrapper table th .table-cell-wrapper { font-weight: 700; text-align: center !important; }
+.theme-dark .markdown-rendered table tbody tr:nth-child(even),
+.theme-dark .table-wrapper table tbody tr:nth-child(even) { background: rgba(255,255,255,.06); }
+.markdown-source-view.mod-cm6 .cm-table-widget table th,
+.markdown-source-view.mod-cm6 .cm-table-widget table td { padding: 0 !important; }
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper,
+.markdown-preview-view.markdown-rendered table th,
+.markdown-preview-view.markdown-rendered table td { padding: 10px 16px !important; line-height: 1.7 !important; }
+
+/* 項目圓點間距 */
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet { margin-right: 8px; }
+.markdown-rendered ul > li { padding-inline-start: 6px; }
+.markdown-rendered ul > li .list-bullet { margin-left: -8px; }
+
+/* heysaori 識別：襯線標題、短金線、暖色光暈 */
+.theme-dark {
+  --font-text-theme: "Noto Sans TC", "Microsoft JhengHei UI", sans-serif;
+  --serif: "EB Garamond", "Noto Serif TC", "PMingLiU", serif;
+}
+.theme-dark .workspace-split.mod-root .view-content {
+  background: radial-gradient(ellipse 70% 50% at 80% 0%, rgba(196,149,106,.10), transparent 70%);
+}
+.theme-dark .markdown-rendered :is(h1,h2,h3),
+.theme-dark .markdown-source-view.mod-cm6 :is(.HyperMD-header-1,.HyperMD-header-2,.HyperMD-header-3) {
+  font-family: var(--serif);
+  letter-spacing: .05em;
+}
+.theme-dark .markdown-rendered h1,
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-header-1 { border-left: 0; padding-left: 0 !important; }
+.theme-dark .markdown-rendered h2,
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-header-2 {
+  background: linear-gradient(#c4956a, #c4956a) left bottom / 40px 2px no-repeat;
+  padding-bottom: 10px;
+}
+.theme-dark .markdown-rendered hr {
+  border: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, #d4a96a, transparent);
+}
