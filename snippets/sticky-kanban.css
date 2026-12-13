@@ -81,3 +81,23 @@
 .bases-view[data-view-type='kanban'] .bases-kanban-card-label { color: var(--note-ink-soft); }
 .bases-view[data-view-type='kanban'] .bases-kanban-card-line  { color: var(--note-ink); }
 .bases-view[data-view-type='kanban'] .bases-kanban-card a     { color: #b45309; }
+
+/* 膠帶：和筆記頁面上方那條完全一樣（76×20、半透明白、微斜），貼在卡片上緣外面一點 */
+.bases-view[data-view-type='kanban'] .bases-kanban-card {
+  contain: none !important;
+  content-visibility: visible !important;
+  overflow: visible !important;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card::before {
+  top: -11px;
+  width: 76px;
+  height: 20px;
+  background: rgba(255,255,255,.55);
+  box-shadow: 0 1px 2px rgba(0,0,0,.3);
+  rotate: -2deg;
+  z-index: 1;
+}
+/* 欄頂多留一點空間，第一張卡片的膠帶才不會被切掉 */
+.bases-view[data-view-type='kanban'] .bases-kanban-column-content {
+  padding-top: 14px;
+}
