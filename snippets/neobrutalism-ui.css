@@ -326,6 +326,15 @@ body:is(.theme-light,.theme-dark) :is(.menu,.modal,.prompt,.suggestion-container
   border-radius: var(--nb-radius);
   box-shadow: 6px 6px 0 var(--nb-ink);
 }
+/* 提示框（例如按重新整理後跳出的訊息）：原生是白字，改成奶油底後要把字改黑 */
+body:is(.theme-light,.theme-dark) .notice,
+body:is(.theme-light,.theme-dark) .notice * {
+  color: var(--nb-ink);
+  --text-normal: var(--nb-ink);
+  --icon-color: var(--nb-ink);
+}
+body:is(.theme-light,.theme-dark) .notice { font-weight: 600; padding: 10px 16px; }
+body:is(.theme-light,.theme-dark) .notice .notice-cta { color: #5b3fd6; text-decoration: underline; text-decoration-thickness: 2px; }
 body:is(.theme-light,.theme-dark) :is(.menu-item,.suggestion-item).selected,
 body:is(.theme-light,.theme-dark) .menu-item:hover { background: var(--nb-lime); color: var(--nb-ink); border-radius: 8px; }
 body:is(.theme-light,.theme-dark) .vertical-tab-nav-item.is-active { background: var(--nb-purple); color: var(--nb-ink); border: 2px solid var(--nb-ink); border-radius: 10px; }
@@ -391,3 +400,21 @@ body:is(.theme-light,.theme-dark) .status-bar {
 body:is(.theme-light,.theme-dark) ::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
 body:is(.theme-light,.theme-dark) ::-webkit-scrollbar-thumb,
 body:is(.theme-light,.theme-dark) ::-webkit-scrollbar-thumb:hover { background: var(--nb-purple); border: 2px solid var(--nb-ink); border-radius: 999px; }
+
+/* Bases 表格：儲存格裡的日期等輸入框拿掉黑框，跟一般文字一樣 */
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-td :is(input, textarea, .metadata-input-text) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Bases 表格：隔行換色（淡紫），滑過的那列變萊姆綠 */
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-tbody .bases-tr:nth-child(even),
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-tbody .bases-tr:nth-child(even) > .bases-td {
+  background-color: #efe8ff !important;
+}
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-tbody .bases-tr:hover,
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-tbody .bases-tr:hover > .bases-td {
+  background-color: #f2fcc4 !important;
+}

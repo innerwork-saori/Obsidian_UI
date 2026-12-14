@@ -26,6 +26,13 @@
 .bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 876px"],[style*="inset-inline-start: 2604px"])  { --lane-color: #8fb4ff; }
 .bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 1164px"],[style*="inset-inline-start: 2892px"]) { --lane-color: #d9f84a; }
 .bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 1452px"],[style*="inset-inline-start: 3180px"]) { --lane-color: #8ee3a6; }
+/* 欄裡的捲軸也用這一欄的狀態色 */
+.bases-view[data-view-type='kanban'] .bases-kanban-column-content::-webkit-scrollbar-thumb,
+.bases-view[data-view-type='kanban'] .bases-kanban-column-content::-webkit-scrollbar-thumb:hover {
+  background: var(--lane-color);
+  border: 2px solid var(--nb-ink);
+  border-radius: 999px;
+}
 .bases-view[data-view-type='kanban'] .bases-kanban-column-header {
   background: var(--lane-color);
   border-bottom: 2.5px solid var(--nb-ink);
