@@ -16,8 +16,17 @@ A set of Obsidian CSS snippets: frosted-glass cards, chat bubbles, retro window 
 | `saori-ui.css` | 深灰底、淡紫點綴、無邊框磨砂玻璃卡片 | 深色 |
 | `icq-ui.css` | ICQ 99/2000 風，Windows 灰、立體斜角、綠色小花 | 淺色、深色 |
 | `line-ui.css` | LINE 風，炭黑底、綠色，聊天泡泡 | 深色 |
+| `neobrutalism-ui.css` | 新粗野主義，奶油底、粗黑框、硬陰影、粉彩色塊、藥丸按鈕 | 淺色 |
 
 共通的細節：內文滿版、表格橫列換色（表頭粗體置中）、柔和的程式碼紅綠、清單層級用不同圓點。
+
+### 附加片段
+
+和對應的主題一起開。
+
+| 檔案 | 搭配 | 效果 |
+|---|---|---|
+| `neobrutalism-kanban.css` | `neobrutalism-ui.css` | Bases 看板：一個狀態（欄）一個顏色，欄頭和卡片同色，粗框、硬陰影（以預設欄寬 280px 計算，改了欄寬要調整檔案裡的位置數字） |
 
 ## 安裝
 
@@ -35,6 +44,7 @@ Obsidian 只能使用你電腦裡已安裝的字型，沒裝時會改用替代�
 
 - `sticky-ui.css`、`sticky-dark-ui.css`、兩個看板片段：手寫字用 jf open 粉圓（jf-openhuninn），沒裝時改用 Segoe Print；內文用 Microsoft JhengHei UI（Windows 內建）或 Noto Sans TC
 - `line-ui.css`：Noto Sans TC
+- `neobrutalism-ui.css`：標題用 Archivo Black，內文用 Space Grotesk（兩者都在 Google Fonts），中文用 Microsoft JhengHei UI；沒裝時標題改用 Arial Black
 - `icq-ui.css`：Tahoma（Windows 內建）
 - `sticky-*.css`：jf open 粉圓（標題），可從 [justfont 的 GitHub](https://github.com/justfont/open-huninn-font) 下載
 

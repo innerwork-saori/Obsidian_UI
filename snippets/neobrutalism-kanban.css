@@ -1,0 +1,82 @@
+/* neobrutalism-kanban：Bases 看板卡片改成新粗野主義的彩色色塊卡。
+   只改外觀，不動排版（位置／高度由 Obsidian 自己算），所以捲動、拖曳都正常。
+   搭配 neobrutalism-ui 使用。 */
+.bases-view[data-view-type='kanban'] {
+  --nb-ink: #141414;
+  --nb-display: "Archivo Black", "Space Grotesk", "jf-openhuninn-2.0", "Arial Black", "Microsoft JhengHei UI", sans-serif;
+  --nb-lane: #fdf3e1;
+}
+
+/* 欄：一個狀態一個顏色。欄頭色帶和這一欄的卡片都用同一色（--lane-color） */
+.bases-view[data-view-type='kanban'] .bases-kanban-column {
+  --lane-color: #ffb547;
+  background: var(--nb-lane) !important;
+  border: 2.5px solid var(--nb-ink);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--nb-ink);
+  overflow: hidden;
+}
+/* 看板只畫出畫面上看得到的欄，捲動時欄會被移除、重用，所以不能用 nth-child 數第幾欄（顏色會跳）。
+   改用每一欄固定的水平位置判斷：位置 = 12 + 第幾欄 × (欄寬 280 + 間距 8)，從 0 數起。
+   這是預設欄寬 280px 的數字；在看板設定改了「欄寬」，要照公式改下面的 px。
+   顏色依 groupOrder 的順序，第 7 欄起從頭輪。 */
+.bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 12px"],[style*="inset-inline-start: 1740px"])   { --lane-color: #ffb547; }
+.bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 300px"],[style*="inset-inline-start: 2028px"])  { --lane-color: #b9a2ff; }
+.bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 588px"],[style*="inset-inline-start: 2316px"])  { --lane-color: #ff9fd6; }
+.bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 876px"],[style*="inset-inline-start: 2604px"])  { --lane-color: #8fb4ff; }
+.bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 1164px"],[style*="inset-inline-start: 2892px"]) { --lane-color: #d9f84a; }
+.bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 1452px"],[style*="inset-inline-start: 3180px"]) { --lane-color: #8ee3a6; }
+.bases-view[data-view-type='kanban'] .bases-kanban-column-header {
+  background: var(--lane-color);
+  border-bottom: 2.5px solid var(--nb-ink);
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-column-header,
+.bases-view[data-view-type='kanban'] .bases-kanban-column-header * {
+  color: var(--nb-ink) !important;
+  font-family: var(--nb-display);
+  font-weight: 900;
+}
+
+/* 卡片：跟著所在的欄（狀態）上色，粗黑框、硬陰影 */
+.bases-view[data-view-type='kanban'] .bases-kanban-card {
+  background: var(--lane-color, #ffb547);
+  color: var(--nb-ink);
+  border: 2.5px solid var(--nb-ink) !important;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--nb-ink);
+  transition: translate .1s ease, box-shadow .1s ease;
+  --text-normal: var(--nb-ink);
+  --text-muted: rgba(20,20,20,.65);
+  --text-faint: rgba(20,20,20,.5);
+  --text-accent: var(--nb-ink);
+  --link-color: var(--nb-ink);
+  --link-external-color: var(--nb-ink);
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card:hover {
+  translate: -2px -2px;
+  box-shadow: 6px 6px 0 var(--nb-ink);
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card:active {
+  translate: 2px 2px;
+  box-shadow: 0 0 0 var(--nb-ink);
+}
+
+/* 卡片內容：標題粗體、屬性名稱變淡、連結改成黑字粗底線 */
+.bases-view[data-view-type='kanban'] .bases-kanban-card-property.mod-title .bases-kanban-card-line {
+  font-family: var(--nb-display);
+  font-weight: 900;
+  color: var(--nb-ink);
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card-label {
+  color: rgba(20,20,20,.6);
+  font-size: .85em;
+  font-weight: 600;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card-line { color: var(--nb-ink); }
+.bases-view[data-view-type='kanban'] .bases-kanban-card a {
+  color: var(--nb-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
