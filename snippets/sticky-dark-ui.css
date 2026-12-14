@@ -192,6 +192,9 @@ body.theme-dark .table-wrapper table {
   --link-external-color: #f2b705;
   --table-header-color: #f6efd6;
   --table-text-color: #e9e2cf;
+  --bold-color: #f6efd6; --italic-color: #e9e2cf;
+  --h1-color: #f6efd6; --h2-color: #f6efd6; --h3-color: #f4d95b;
+  --h4-color: #f6efd6; --h5-color: #f6efd6; --h6-color: #a89f86;
   --background-modifier-border: #3f3a2b;
   --code-background: #3a3528;
   --code-normal: #f6efd6; --code-comment: #8c8264; --code-keyword: #f2b705;
@@ -204,6 +207,8 @@ body.theme-dark .markdown-rendered table th,
 body.theme-dark .markdown-rendered table td,
 body.theme-dark .table-wrapper table th,
 body.theme-dark .table-wrapper table td { color: #e9e2cf; border-bottom: 1px dashed #3f3a2b; }
+body.theme-dark :is(.markdown-rendered, .table-wrapper) table :is(strong, b, .cm-strong) { color: #f6efd6; }
+body.theme-dark :is(.markdown-rendered, .table-wrapper) table :is(em, i, .cm-em) { color: #e9e2cf; }
 body.theme-dark .markdown-rendered table thead th,
 body.theme-dark .table-wrapper table thead th { background: rgba(244,217,91,.22) !important; color: #f6efd6; font-weight: 700; }
 body.theme-dark .markdown-rendered table tbody tr:nth-child(even),
