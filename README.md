@@ -16,9 +16,15 @@ A set of Obsidian CSS snippets: frosted-glass cards, chat bubbles, retro window 
 | `saori-ui.css` | 深灰底、淡紫點綴、無邊框磨砂玻璃卡片 | 深色 |
 | `icq-ui.css` | ICQ 99/2000 風，Windows 灰、立體斜角、綠色小花 | 淺色、深色 |
 | `line-ui.css` | LINE 風，炭黑底、綠色，聊天泡泡 | 深色 |
+| `sticky-ui.css` | 便利貼風，奶油色桌面、黃色便利貼、膠帶、螢光筆標題 | 淺色 |
+| `sticky-dark-ui.css` | 深色便利貼風，暖炭色桌面、亮色便利貼 | 深色 |
 | `neobrutalism-ui.css` | 新粗野主義，奶油底、粗黑框、硬陰影、粉彩色塊、藥丸按鈕 | 淺色 |
 
 共通的細節：內文滿版、表格橫列換色（表頭粗體置中）、柔和的程式碼紅綠、清單層級用不同圓點。
+
+![sticky-ui 預覽：螢光筆標題、黃色表頭的表格、側欄的便利貼圖示](screenshots/sticky-ui.png)
+
+<sub>`sticky-ui.css`（淺色模式）</sub>
 
 ### 附加片段
 
@@ -26,6 +32,9 @@ A set of Obsidian CSS snippets: frosted-glass cards, chat bubbles, retro window 
 
 | 檔案 | 搭配 | 效果 |
 |---|---|---|
+| `sticky-kanban.css` | `sticky-ui.css` | Bases 看板：卡片變成便利貼，有膠帶和折角 |
+| `sticky-kanban-dark.css` | `sticky-dark-ui.css` | Bases 看板：深色版便利貼卡片 |
+| `sticky-table.css` | 任一 sticky 主題 | Bases 表格：橫列換色 |
 | `neobrutalism-kanban.css` | `neobrutalism-ui.css` | Bases 看板：一個狀態（欄）一個顏色，欄頭和卡片同色，粗框、硬陰影（以預設欄寬 280px 計算，改了欄寬要調整檔案裡的位置數字） |
 
 ## 安裝
