@@ -80,6 +80,13 @@ body:is(.theme-light,.theme-dark) {
   --file-margins: 18px 28px;
   --line-height-normal: 1.8;
 
+  /* Bases 表格：列高、表頭（列高要用這個變數改，Obsidian 靠它算每一列的位置） */
+  --bases-table-row-height: 36px;
+  --bases-table-header-background: var(--nb-orange);
+  --bases-table-header-background-hover: var(--nb-yellow);
+  --bases-table-header-color: var(--nb-ink);
+  --bases-table-header-weight: 800;
+
   --tab-curve: 0px;
   --tab-radius-active: 12px 12px 0 0;
   --tab-background-active: var(--nb-paper);
@@ -402,7 +409,7 @@ body:is(.theme-light,.theme-dark) ::-webkit-scrollbar-thumb,
 body:is(.theme-light,.theme-dark) ::-webkit-scrollbar-thumb:hover { background: var(--nb-purple); border: 2px solid var(--nb-ink); border-radius: 999px; }
 
 /* Bases 表格：儲存格裡的日期等輸入框拿掉黑框，跟一般文字一樣 */
-body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-td :is(input, textarea, .metadata-input-text) {
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-td :is(input:not([type="checkbox"]), textarea, .metadata-input-text) {
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -418,3 +425,32 @@ body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-tbo
 body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-tbody .bases-tr:hover > .bases-td {
   background-color: #f2fcc4 !important;
 }
+
+/* Bases 表格：橘色表頭 + 粗底線 */
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-thead { box-shadow: 0 2px 0 var(--nb-ink); }
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-thead :is(.bases-table-header-label,.bases-table-header-icon,.bases-table-header-sort) { color: var(--nb-ink); }
+
+/* Bases 表格：多選值（例如 SA 單號）變成藥丸，刪除的 × 平常淡、滑過才明顯 */
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-td .multi-select-container { align-items: center; gap: 6px; }
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-td .multi-select-pill {
+  --pill-background: rgba(185,162,255,.22);
+  --pill-border-color: var(--nb-ink);
+  --pill-border-width: 1.5px;
+  --pill-color: var(--nb-ink);
+  --pill-color-remove: var(--nb-ink);
+  --pill-padding-x: 8px;
+  --pill-padding-y: 2px;
+  --pill-radius: 999px;
+  max-width: none;
+  flex: none;
+  font-weight: 600;
+}
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-td .multi-select-pill-remove-button { opacity: .4; }
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-td .multi-select-pill:hover .multi-select-pill-remove-button { opacity: 1; }
+
+/* Bases 表格：連結平常不加底線，滑過才出現 */
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-td :is(a,.internal-link):not(.tag) { font-weight: 600; text-decoration: none; }
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-td :is(a,.internal-link):not(.tag):hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Bases 表格：勾選框 */
+body:is(.theme-light,.theme-dark) .bases-view[data-view-type='table'] .bases-td input[type="checkbox"] { border: 2px solid var(--nb-ink); }
