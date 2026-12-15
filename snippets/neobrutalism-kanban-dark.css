@@ -1,0 +1,99 @@
+/* neobrutalism-kanban-dark：Bases 看板的新粗野主義深色版（只作用於深色模式）。
+   欄頭是亮色色帶，卡片是深色底 + 這一欄的狀態色框線。
+   只改外觀，不動排版（位置／高度由 Obsidian 自己算），所以捲動、拖曳都正常。
+   搭配 neobrutalism-dark-ui 使用，跟 neobrutalism-kanban 二選一開啟。 */
+body.theme-dark .bases-view[data-view-type='kanban'] {
+  --nb-ink: #141414;
+  --nb-text: #e8e0d2;
+  --nb-line: #ddd3c0;
+  --nb-shade: #6c6199;
+  --nb-card: #26232f;
+  --nb-lane: #14121a;
+  --nb-display: "Archivo Black", "Space Grotesk", "jf-openhuninn-2.0", "Arial Black", "Microsoft JhengHei UI", sans-serif;
+}
+
+/* 欄：一個狀態一個顏色。欄頭色帶和這一欄的卡片框線都用同一色（--lane-color） */
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column {
+  --lane-color: #d9a868;
+  background: var(--nb-lane) !important;
+  border: 2.5px solid var(--nb-line);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--nb-shade);
+  overflow: hidden;
+}
+/* 看板只畫出畫面上看得到的欄，捲動時欄會被移除、重用，所以不能用 nth-child 數第幾欄（顏色會跳）。
+   改用每一欄固定的水平位置判斷：位置 = 12 + 第幾欄 × (欄寬 280 + 間距 8)，從 0 數起。
+   這是預設欄寬 280px 的數字；在看板設定改了「欄寬」，要照公式改下面的 px。
+   顏色依 groupOrder 的順序，第 7 欄起從頭輪。 */
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 12px"],[style*="inset-inline-start: 1740px"])   { --lane-color: #d9a868; }
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 300px"],[style*="inset-inline-start: 2028px"])  { --lane-color: #a99bd0; }
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 588px"],[style*="inset-inline-start: 2316px"])  { --lane-color: #d09bb6; }
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 876px"],[style*="inset-inline-start: 2604px"])  { --lane-color: #90aad0; }
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 1164px"],[style*="inset-inline-start: 2892px"]) { --lane-color: #c2cc84; }
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column:is([style*="inset-inline-start: 1452px"],[style*="inset-inline-start: 3180px"]) { --lane-color: #93bfa0; }
+/* 欄裡的捲軸也用這一欄的狀態色 */
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column-content::-webkit-scrollbar-thumb,
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column-content::-webkit-scrollbar-thumb:hover {
+  background: var(--lane-color);
+  border: 2px solid var(--nb-lane);
+  border-radius: 999px;
+}
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column-header {
+  background: var(--lane-color);
+  border-bottom: 2.5px solid var(--nb-line);
+}
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column-header,
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-column-header * {
+  color: var(--nb-ink) !important;
+  font-family: var(--nb-display);
+  font-weight: 900;
+}
+
+/* 卡片：深色底，框線和硬陰影跟著所在的欄（狀態）上色 */
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-card {
+  --card-shadow: color-mix(in srgb, var(--lane-color, #d9a868) 45%, #000);
+  background: var(--nb-card);
+  color: var(--nb-text);
+  border: 2.5px solid var(--lane-color, #d9a868) !important;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--card-shadow);
+  transition: translate .1s ease, box-shadow .1s ease;
+}
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-card:hover {
+  translate: -2px -2px;
+  box-shadow: 6px 6px 0 var(--card-shadow);
+}
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-card:active {
+  translate: 2px 2px;
+  box-shadow: 0 0 0 var(--card-shadow);
+}
+
+/* 卡片內容：標題粗體、屬性名稱變淡、連結用狀態色粗底線 */
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-card-line { color: var(--nb-text); }
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-card-property.mod-title .bases-kanban-card-line {
+  font-family: var(--nb-display);
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 19px;
+  /* 標題自動換行，不用「…」截斷。Obsidian 用這個高度算每張卡片的位置，所以所有卡片等高；
+     標題更長放不下時，把 --nb-title-lines 加大（改完要重開看板） */
+  --nb-title-lines: 4;
+  height: calc(19px * var(--nb-title-lines) + 4px);
+  padding: 4px 8px 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-card-label {
+  color: #bdb3c9;
+  font-size: .85em;
+  font-weight: 600;
+}
+body.theme-dark .bases-view[data-view-type='kanban'] .bases-kanban-card a:not(.tag) {
+  color: var(--nb-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--lane-color, #d9a868);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
