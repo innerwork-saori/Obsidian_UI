@@ -75,14 +75,14 @@
   color: var(--nb-ink);
   font-size: 14px;
   line-height: 19px;
-  /* 標題自動換行，不用「…」截斷。Obsidian 用這個高度算每張卡片的位置，所以所有卡片等高；
-     標題更長放不下時，把 --nb-title-lines 加大（改完要重開看板） */
-  --nb-title-lines: 4;
+  /* 標題只留一行，放不下的用「…」截斷。Obsidian 用這個高度算每張卡片的位置，所以所有卡片等高。
+     想改回多行：--nb-title-lines 加大，white-space 改成 normal（改完要重開看板） */
+  --nb-title-lines: 1;
   height: calc(19px * var(--nb-title-lines) + 4px);
   padding: 4px 8px 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  text-overflow: clip;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .bases-view[data-view-type='kanban'] .bases-kanban-card-label {
   color: rgba(20,20,20,.6);
