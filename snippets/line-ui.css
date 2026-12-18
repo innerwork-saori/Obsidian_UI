@@ -74,13 +74,54 @@ body.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-titl
 body.theme-dark .inline-title { color: #ffffff; font-weight: 700; }
 body.theme-dark .markdown-rendered hr { border: 0; height: 1px; background: rgba(255,255,255,.08); }
 
-/* 引用 = 收到的訊息泡泡；callout = 送出的綠色泡泡 */
+/* 一般引用：收到的訊息泡泡 */
 body.theme-dark .markdown-rendered blockquote {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: min(48rem, calc(100% - 6px));
+  margin-inline-start: 6px;
   background: #2b2b2b;
   border: 0;
-  border-radius: 18px 18px 18px 4px;
+  border-radius: 16px;
+  border-start-start-radius: 10px;
   padding: 10px 18px;
+  overflow-wrap: anywhere;
 }
+body.theme-dark .markdown-rendered blockquote::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 7px;
+  inset-inline-start: -6px;
+  inline-size: 12px;
+  block-size: 10px;
+  border-start-start-radius: 2px;
+  border-end-start-radius: 100%;
+  background: inherit;
+  pointer-events: none;
+}
+
+/* 編號清單中的單段指令引用：送出的訊息泡泡 */
+body.theme-dark .markdown-rendered ol > li > blockquote:has(> p:only-child > code:only-child) {
+  --code-background: transparent;
+  --code-normal: #142615;
+  --text-selection: rgba(20,38,21,.22);
+  margin-inline: auto 6px;
+  background: #86d97b;
+  color: var(--code-normal);
+  border-radius: 18px;
+}
+body.theme-dark .markdown-rendered ol > li > blockquote:has(> p:only-child > code:only-child)::before {
+  inset-block-start: 5px;
+  inset-inline-start: auto;
+  inset-inline-end: -6px;
+  inline-size: 16px;
+  border-radius: 0;
+  border-start-end-radius: 2px;
+  border-end-end-radius: 100%;
+}
+
+/* callout：維持原有的綠色泡泡 */
 body.theme-dark .callout {
   background: #06c755;
   color: #06240f;
@@ -104,6 +145,63 @@ body.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
 body.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote::before { display: none; }
 body.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote + .cm-line.HyperMD-quote { border-radius: 0; padding-top: 0; }
 body.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote)) { border-radius: 0 0 18px 4px; padding-bottom: 8px; }
+
+/* 實際預覽：引用是 CodeMirror 的編輯行，不是 blockquote。 */
+body.theme-dark .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote {
+  position: relative;
+  /* Obsidian resets direct editor child margins with !important. */
+  margin-inline: 6px !important;
+}
+body.theme-dark .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-quote + .HyperMD-quote)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 7px;
+  inset-inline-start: -6px;
+  inline-size: 12px;
+  block-size: 10px;
+  border-start-start-radius: 2px;
+  border-end-start-radius: 100%;
+  background: inherit;
+  pointer-events: none;
+}
+body.theme-dark .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-quote + .HyperMD-quote, :has(+ .HyperMD-quote)) {
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: min(48rem, calc(100% - 12px));
+  border-radius: 16px;
+  border-start-start-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+/* 編輯器的清單延續行不區分編號或項目符號。 */
+body.theme-dark .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote.HyperMD-list-line-nobullet:not(.HyperMD-quote + .HyperMD-quote, :has(+ .HyperMD-quote)):has(.cm-inline-code:not(.cm-formatting)) {
+  --code-background: transparent;
+  --code-normal: #142615;
+  --text-selection: rgba(20,38,21,.22);
+  margin-inline-start: auto !important;
+  /* Reading mode's ordered-list item already reserves 3ch for its marker. */
+  max-inline-size: min(48rem, calc(100% - 3ch - 6px));
+  padding-block: 10px;
+  background: #86d97b;
+  color: var(--code-normal);
+  border-radius: 18px;
+
+  &:not(.cm-active) > .cm-hmd-list-indent {
+    inline-size: 0;
+    overflow: clip;
+  }
+  &:not(.cm-active) .cm-formatting-quote { font-size: 0; }
+
+  &::after {
+    inset-block-start: 5px;
+    inset-inline-start: auto;
+    inset-inline-end: -6px;
+    inline-size: 16px;
+    border-radius: 0;
+    border-start-end-radius: 2px;
+    border-end-end-radius: 100%;
+  }
+}
 
 /* 屬性與程式碼：圓角深灰卡片，無邊框 */
 body.theme-dark .metadata-container,
@@ -136,7 +234,7 @@ body.theme-dark button.mod-cta { background: #06c755; color: #04200c; font-weigh
 body.theme-dark input[type="text"],
 body.theme-dark input[type="search"],
 body.theme-dark textarea,
-body.theme-dark select { background: #2b2b2b; border: 0; border-radius: 999px; box-shadow: none; }
+body.theme-dark select { background-color: #2b2b2b; border: 0; border-radius: 999px; box-shadow: none; }
 body.theme-dark a.tag { background: rgba(6,199,85,.16); color: #3de08a; border-radius: 999px; padding: 1px 10px; }
 
 /* 選單與彈出視窗 */
